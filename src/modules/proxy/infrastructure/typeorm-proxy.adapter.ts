@@ -3,7 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { ProxyPort } from '../application/proxy.port';
 import { IGetProxy } from '../proxy.controller.i';
-import { ProxyEntity, ProxyStatus } from '../entities/proxy.entity';
+import { ProxyEntity } from '../entities/proxy.entity';
 
 @Injectable()
 export class TypeOrmProxyAdapter implements ProxyPort {
@@ -32,11 +32,7 @@ export class TypeOrmProxyAdapter implements ProxyPort {
           : { isFbBlock: filters.isFbBlock }),
         ...(filters.status == null
           ? {}
-          : {
-              status: filters.status
-                ? ProxyStatus.ACTIVE
-                : ProxyStatus.IN_ACTIVE,
-            }),
+          : { status: filters.status }),
       },
     });
   }

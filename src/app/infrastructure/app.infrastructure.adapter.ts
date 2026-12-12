@@ -74,7 +74,24 @@ export class AppInfrastructureAdapter implements AppPort {
             'proxy', (
                 SELECT jsonb_build_object(
                     'active', COUNT(*) FILTER (WHERE status = 'active'),
-                    'inactive', COUNT(*) FILTER (WHERE status = 'inactive')
+                    'inactive', COUNT(*) FILTER (WHERE status = 'inactive'),
+                    'byType', COALESCE((
+                        SELECT jsonb_object_agg(
+                            proxy_type_stats."type"::text,
+                            jsonb_build_object(
+                                'active', proxy_type_stats.active,
+                                'inactive', proxy_type_stats.inactive
+                            )
+                        )
+                        FROM (
+                            SELECT
+                                "type",
+                                COUNT(*) FILTER (WHERE status = 'active') AS active,
+                                COUNT(*) FILTER (WHERE status = 'inactive') AS inactive
+                            FROM proxy
+                            GROUP BY "type"
+                        ) proxy_type_stats
+                    ), '{}'::jsonb)
                 )
                 FROM proxy
             ),

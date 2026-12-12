@@ -39,4 +39,27 @@ describe('AppInfrastructureAdapter', () => {
       [23],
     );
   });
+
+  it('includes proxy status counts grouped by proxy type in dashboard stats', async () => {
+    const stats = {
+      proxy: {
+        active: 3,
+        inactive: 2,
+        byType: {
+          '1': { active: 1, inactive: 1 },
+          '2': { active: 1, inactive: 0 },
+          '3': { active: 1, inactive: 1 },
+        },
+      },
+    };
+    query.mockResolvedValueOnce([{ data: stats }]);
+
+    await expect(
+      adapter.getDashboardStats({ userId: 1, isAdmin: true }, 'UTC'),
+    ).resolves.toEqual(stats);
+
+    const sql = query.mock.calls[0][0] as string;
+    expect(sql).toContain("'byType'");
+    expect(sql).toContain('GROUP BY "type"');
+  });
 });

@@ -28,6 +28,12 @@ export interface DashboardUserStats {
 export interface ProxyStats {
   active: number;
   inactive: number;
+  byType: Record<string, ProxyTypeStats>;
+}
+
+export interface ProxyTypeStats {
+  active: number;
+  inactive: number;
 }
 
 export interface TokenStats {
