@@ -82,6 +82,7 @@ export class UserController {
       totalLink: 100,
       isGetPhone: true,
       isActive: false,
+      maxPage: 5,
     };
     return this.createUser.execute(input);
   }
