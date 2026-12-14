@@ -50,6 +50,10 @@ export class TypeOrmCommentsAdapter implements CommentsPort {
     if (input.userId !== null) addCondition('l.user_id = ?', input.userId);
     if (params.groupId) addCondition('l.group_id = ?', params.groupId);
     if (params.pageId) addCondition('l.page_id = ?', params.pageId);
+    if (params.userUidPrefix) {
+      const escapedPrefix = params.userUidPrefix.replace(/[!%_]/g, '!$&');
+      addCondition("c.user_uid LIKE ? ESCAPE '!'", `${escapedPrefix}%`);
+    }
     if (isGetPhone) conditions.push('c.phone_number IS NOT NULL');
     if (startDate && endDate) {
       addCondition('c.created_at BETWEEN ? AND ?', startDate, endDate);
@@ -106,10 +110,7 @@ export class TypeOrmCommentsAdapter implements CommentsPort {
       this.dataSource.query(countQuery, countValues),
     ]);
 
-    return {
-      data,
-      totalCount: data.length > 0 ? count[0].totalCount : 0,
-    };
+    return { data, totalCount: Number(count[0]?.totalCount ?? 0) };
   }
 
   findOne(id: number) {
