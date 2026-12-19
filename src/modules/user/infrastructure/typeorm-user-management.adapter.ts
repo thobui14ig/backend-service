@@ -50,12 +50,14 @@ export class TypeOrmUserManagementAdapter implements UserManagementPort {
         'user.language',
         'user.balance',
         'user.planId',
+        'user.totalLink',
+        'user.maxPage',
         'user.expiredAt',
         'user.isActive',
         'user.isGetPhone',
         'user.lastActiveAt',
       ])
-      .loadRelationCountAndMap('user.totalLink', 'user.links')
+      .loadRelationCountAndMap('user.totalLinkUsed', 'user.links')
       .loadRelationCountAndMap('user.totalPage', 'user.pages')
       .andWhere('user.username != :name', { name: 'test' })
       .orderBy('is_active', 'DESC')

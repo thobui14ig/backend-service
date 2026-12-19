@@ -1,4 +1,4 @@
-import { IsBoolean, IsNotEmpty, IsNumber, IsOptional, IsString } from "class-validator";
+import { IsBoolean, IsNotEmpty, IsNumber, IsOptional, IsString, Min } from "class-validator";
 import { CreateUserDto } from "./create-user.dto";
 
 export class UpdateUserDto {
@@ -20,6 +20,16 @@ export class UpdateUserDto {
   @IsOptional()
   @IsOptional()
   level?: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  totalLink?: number;
+
+  @IsNumber()
+  @Min(0)
+  @IsOptional()
+  maxPage?: number;
 
   @IsNotEmpty()
   @IsString()
